@@ -144,3 +144,40 @@ Ví dụ gợi ý mô phỏng: Lan Nguyễn (`•••• 4821`) — 500.000đ 
 | Tự động chuyển tiền không cần xác nhận | Không | Không | Không |
 
 Mức tự trị của AI chỉ tăng ở khâu khởi tạo và chuẩn bị giao dịch. Quyền thực hiện giao dịch tài chính không tăng theo mức tự trị của AI.
+## 5. Human–AI Design Pass
+
+Phạm vi rà soát tập trung vào **điểm tương tác then chốt (critical interaction)** của từng phương án trong cùng kịch bản hoàn trả 500.000đ ("Tiền ăn trưa") cho Lan Nguyễn (`•••• 4821`) khi có hai người cùng tên Lan và lịch sử giao dịch gây nhiễu (Lan Nguyễn 5.000.000đ "Tiền chuyến đi", Lan Trần 500.000đ "Tiền mua đồ"). Không chuyển tiền thật; quyền xác thực/chuyển tiền cuối cùng luôn thuộc về người dùng.
+
+### 5.1. Bốn Quyết Định Thiết Kế Cốt Lõi (The 4 Design Pillars)
+
+* **1. Expectation (Thiết lập kỳ vọng ban đầu):**
+  * *Option A (User-Led / No-Inference):* Người dùng nhận diện rõ đây là luồng nhập và đối chiếu thủ công có hỗ trợ hiển thị thông tin kiểm tra (tên chủ tài khoản, ngân hàng, 4 số cuối tài khoản, số tiền dạng số và chữ, nội dung), không có AI tự đoán hay điền thay.
+  * *Option B (User-Initiated AI Draft):* Người dùng hiểu AI chỉ hoạt động khi được chủ động ra lệnh (gõ hoặc nói) và chỉ tạo **bản nháp** để kiểm tra lại, không tự chuyển tiền; nếu thiếu căn cứ phân biệt hai người tên Lan thì hệ thống sẽ hỏi lại.
+  * *Option C (AI-Initiated Suggestion with Review):* Người dùng hiểu hệ thống có thể chủ động gợi ý bản nháp từ ngữ cảnh/lịch sử khi mở tính năng, nhưng chỉ là đề xuất chờ người dùng duyệt, sửa hoặc bỏ qua (gắn nhãn rõ *"Gợi ý nháp — Chưa chuyển"*).
+* **2. Role & Agency (Phân vai & Quyền tự trị):**
+  * *Option A:* Người dùng tự tìm/chọn người nhận, tự nhập số tiền và nội dung, tự đối chiếu rồi xác nhận. Hệ thống chỉ định dạng và hiển thị thông tin kiểm tra (**Don't Act** đối với suy luận/tự chuyển tiền).
+  * *Option B:* Người dùng diễn đạt ý định và trả lời câu hỏi làm rõ (nếu có); AI trích xuất thông tin từ câu lệnh, đối chiếu dữ liệu được phép và tạo bản nháp (**Ask** khi trình bản nháp hoặc hỏi lại khi mơ hồ; **Don't Act** khi xác nhận chuyển tiền).
+  * *Option C:* Hệ thống phát hiện ngữ cảnh thanh toán và đề xuất bản nháp kèm căn cứ; người dùng rà soát, sửa/bỏ qua và tự xác nhận (**Ask** khi gợi ý/cảnh báo; **Don't Act** khi xác nhận chuyển tiền hoặc tự ghi đè khi còn mơ hồ).
+  * *Cái giá khi sai (Cost of Failure):* Nhầm Lan Nguyễn (`•••• 4821`) sang Lan Trần (`•••• 9173`) hoặc nhầm 500.000đ sang 5.000.000đ sẽ dẫn đến chuyển nhầm người/sai tiền, mất công liên hệ hoàn lại hoặc mất thời gian kiểm tra lại. Lỗi tiềm ẩn được làm rõ trên màn hình xác nhận trước khi chốt.
+* **3. Evidence & Uncertainty (Minh chứng & Độ bất định):**
+  * *Option A:* Hiển thị trực tiếp thông tin định danh đối chiếu (tên chủ tài khoản, ngân hàng, đuôi TK `4821` / `9173`, số tiền quy đổi chữ) ngay tại bước kiểm tra để người dùng tự đối chiếu với tin nhắn.
+  * *Option B:* Phân tách rõ phần thông tin trích từ câu lệnh và phần đối chiếu từ dữ liệu/lịch sử; khi gặp dữ liệu mơ hồ hoặc trùng tên chưa đủ căn cứ, hiển thị yêu cầu làm rõ thay vì tự chọn bừa.
+  * *Option C:* Hiển thị dòng **"Căn cứ gợi ý"** (ví dụ: tin nhắn thanh toán hiện tại *"Tiền ăn trưa · 500 nghìn · đuôi 4821"*, phân biệt với lịch sử 5.000.000đ *"Tiền chuyến đi"*) và gắn nhãn cảnh báo khi thông tin cần kiểm tra kỹ.
+* **4. Control & Recovery (Kiểm soát & Phục hồi):**
+  * Cả 3 option đều có **Preview** (xem lại trước khi xác nhận), **Edit** (sửa trực tiếp người nhận, số tiền, nội dung), **Reject / Dismiss** (bỏ qua gợi ý / hủy bản nháp), và **Undo / Back** (quay lại bước trước).
+  * Nếu bản nháp ở Option B hoặc Option C sai người nhận/số tiền hoặc hiểu sai ý định, người dùng có thể bấm **Sửa**, **Bỏ qua gợi ý**, hoặc **Quay lại tự nhập** mà không làm mất bối cảnh nhiệm vụ hay kẹt luồng.
+
+### 5.2. Human–AI Decision Table (Ma trận quyết định thiết kế)
+
+| Trụ cột thiết kế Human–AI | Option A — User-Led / No-Inference | Option B — User-Initiated AI Draft | Option C — AI-Initiated Suggestion with Review |
+| :--- | :--- | :--- | :--- |
+| **1. Expectation (Kỳ vọng):** Người dùng hiểu năng lực và giới hạn của AI bằng cách nào? | Không dùng AI suy luận; hiển thị rõ thông tin định danh và số tiền dạng số + chữ để tự đối chiếu thủ công. | Ghi chú rõ AI chỉ tạo **bản nháp** theo câu lệnh và hỏi lại nếu thiếu căn cứ; không tự chuyển tiền. | Gắn nhãn **"Gợi ý nháp"** và nêu rõ căn cứ để người dùng biết đây là đề xuất cần kiểm tra, chưa thực thi giao dịch. |
+| **2. Role & Agency (Phân vai):** AI sẽ Act, Ask hay Don't Act ở thời điểm then chốt? Vì sao? | **Don't Act** (không suy luận AI). Người dùng trực tiếp chọn/nhập và xác nhận để giữ toàn quyền kiểm soát. | **Ask** khi trình bản nháp hoặc hỏi lại khi trùng tên/mơ hồ; **Don't Act** khi chuyển tiền. Cần xác nhận vì liên quan tiền bạc và dễ trùng tên. | **Ask** khi gợi ý bản nháp kèm căn cứ/cảnh báo; **Don't Act** khi chuyển tiền. Cần người dùng duyệt để tránh chuyển nhầm người/số tiền. |
+| **3. Evidence (Minh chứng):** Căn cứ trích dẫn và độ bất định được giao diện biểu thị ra sao? | Hiển thị đầy đủ tên chủ TK, ngân hàng, đuôi TK (`4821` / `9173`) và số tiền bằng chữ ngay tại bước kiểm tra. | Chỉ rõ thông tin từ câu lệnh và điểm cần xác nhận; hiện câu hỏi làm rõ khi có hai người cùng tên Lan hoặc thiếu thông tin. | Hiển thị **"Căn cứ gợi ý"** (tin nhắn/lịch sử liên quan) và gắn cảnh báo khi có thông tin cần kiểm tra kỹ hoặc dễ nhầm lẫn. |
+| **4. Control & Recovery (Kiểm soát):** Người dùng can thiệp (Edit/Undo/Stop) và phục hồi khi AI sai bằng cách nào? | Sửa trực tiếp các trường, bấm **Quay lại** để đổi lựa chọn, hoặc **Hủy** trước khi xác nhận mô phỏng. | Bấm **Sửa** trên bản nháp, **Bỏ qua/Xóa nháp**, **Quay lại** sửa câu lệnh, hoặc chuyển sang nhập thủ công. | Bấm **Sửa** trực tiếp trên gợi ý, **Bỏ qua gợi ý** để tự thao tác, hoặc **Hủy** luồng mà không mất dữ liệu bối cảnh. |
+
+### 5.3. Rà soát Dữ liệu & Phản hồi (Feedback & Data Check)
+* **Tác động của phản hồi trong phiên test:** Thao tác bỏ qua hoặc sửa gợi ý chỉ cập nhật trạng thái bản nháp hiện tại của người dùng trong phiên thử nghiệm; không tự động thay đổi dữ liệu fixture ngầm làm lệch so sánh giữa A, B và C.
+* **Quyền riêng tư & dữ liệu:** Chỉ dùng dữ liệu giả lập chung (tin nhắn mẫu, 2 người tên Lan, 2 dòng lịch sử, số dư mô phỏng), không dùng dữ liệu thật và không thu thập PIN/OTP/sinh trắc học thật.
+
+🚪 **Gate 3 Check (Human Control):** Cả 3 option đều phân định rõ quyền Người – AI, giữ bước xác nhận cuối cùng ở người dùng và có đường sửa/bỏ qua/quay lại khi kết quả chưa đúng
