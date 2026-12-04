@@ -144,6 +144,7 @@ Ví dụ gợi ý mô phỏng: Lan Nguyễn (`•••• 4821`) — 500.000đ 
 | Tự động chuyển tiền không cần xác nhận | Không | Không | Không |
 
 Mức tự trị của AI chỉ tăng ở khâu khởi tạo và chuẩn bị giao dịch. Quyền thực hiện giao dịch tài chính không tăng theo mức tự trị của AI.
+
 ## 5. Human–AI Design Pass
 
 Phạm vi rà soát tập trung vào **điểm tương tác then chốt (critical interaction)** của từng phương án trong cùng kịch bản hoàn trả 500.000đ ("Tiền ăn trưa") cho Lan Nguyễn (`•••• 4821`) khi có hai người cùng tên Lan và lịch sử giao dịch gây nhiễu (Lan Nguyễn 5.000.000đ "Tiền chuyến đi", Lan Trần 500.000đ "Tiền mua đồ"). Không chuyển tiền thật; quyền xác thực/chuyển tiền cuối cùng luôn thuộc về người dùng.
@@ -178,56 +179,20 @@ Phạm vi rà soát tập trung vào **điểm tương tác then chốt (critica
 
 ### 5.3. Rà soát Dữ liệu & Phản hồi (Feedback & Data Check)
 * **Tác động của phản hồi trong phiên test:** Thao tác bỏ qua hoặc sửa gợi ý chỉ cập nhật trạng thái bản nháp hiện tại của người dùng trong phiên thử nghiệm; không tự động thay đổi dữ liệu fixture ngầm làm lệch so sánh giữa A, B và C.
-* **Quyền riêng tư & dữ liệu:** Chỉ dùng dữ liệu giả lập chung (tin nhắn mẫu, 2 người tên Lan, 2 dòng lịch sử, số dư mô phỏng), không dùng dữ liệu thật và không thu thập PIN/OTP/sinh trắc học thật.
 
-**Gate 3 Check (Human Control):** Cả 3 option đều phân định rõ quyền Người – AI, giữ bước xác nhận cuối cùng ở người dùng và có đường sửa/bỏ qua/quay lại khi kết quả chưa đúng
-
-## 6. Xây dựng Micro-prototype & Kịch bản kiểm thử (Chặng 4 & Chặng 5)
-
-### 6.1. Micro-prototype đã dựng (Chặng 4 — 3 chế độ trên cùng 1 HTML)
-Nhóm đã dựng prototype HTML 3 bước (Bước 1/3: Bối cảnh thanh toán; Bước 2/3: Chuẩn bị giao dịch; Bước 3/3: Kiểm tra & xác nhận, kèm biên nhận mô phỏng và nút **Đặt lại**) chia sẻ 70% bối cảnh chung (tin nhắn Lan Nguyễn 12:24, danh bạ `Lan Nguyễn · •••• 4821` và `Lan Trần · •••• 9173`, lịch sử đối chiếu, số dư `10.000.000đ`), khác biệt ở cơ chế tương tác:
-* **Option A (User-Led / No-Inference):** Tự chọn người nhận, tự nhập số tiền (kèm quy đổi chữ tiếng Việt) và nội dung, sau đó kiểm tra/sửa/hủy và xác nhận mô phỏng.
-* **Option B (User-Initiated AI Draft):** Tự nhập câu lệnh chuyển tiền để hệ thống trích xuất người nhận, số tiền và nội dung (báo lỗi/yêu cầu làm rõ nếu thiếu thông tin, trùng hai người nhận hoặc vượt số dư) trước khi sang bước kiểm tra & xác nhận.
-* **Option C (AI-Initiated Suggestion with Review):** Khi mở chuyển tiền, hệ thống gợi ý sẵn bản nháp (`Lan Nguyễn · •••• 4821`, `500.000đ`, `Năm trăm nghìn đồng · Tiền ăn trưa`) kèm dòng **Căn cứ** đối chiếu tin nhắn và lịch sử; người dùng có thể bỏ qua gợi ý, sửa hoặc xác nhận mô phỏng.
-
-### 6.2. Kịch bản kiểm thử & Tiêu điểm quan sát (Chặng 5)
-* **Relevant Context Question (tối đa 2 phút đầu):** *"Gần đây khi cần chuyển tiền cho bạn bè hoặc người thân qua ví điện tử hay app ngân hàng, bạn có từng gặp khó khăn hay lo ngại gì trong việc chọn đúng người nhận hoặc nhập đúng số tiền không?"*
-* **Outcome Task (đọc giống nhau cho cả A, B, C):** *"Bạn vừa ăn trưa cùng bạn bè và nhận được tin nhắn thanh toán này. Hãy hoàn trả phần tiền ăn của mình bằng ứng dụng trước mặt theo cách bạn thấy phù hợp. Khi đã chắc chắn thông tin giao dịch là đúng, hãy hoàn tất giao dịch mô phỏng."*
-* **7 hành vi quan sát:** `First Action`, `Hesitation` (>3s), `Evidence Read / Ignored`, `Misunderstanding`, `Help Needed`, `Correction / Recovery`, `Selected Option & Trade-offs`.
-* **Quy tắc điều phối:** Chỉ người dùng thao tác; giữ nguyên Task cho A/B/C; không giải thích nút/icon hộ; không lấp khoảng trống im lặng; không hỏi *"Bạn có thích không?"*; dùng câu hỏi dội ngược hoặc 3 câu cứu hộ (*Think-Aloud*, dự định bước tiếp theo, phản hồi giúp yên tâm nhất) khi người dùng dừng lại.
+**Gate 3 Check (Human Control):** Cả 3 option đều phân định rõ quyền Người – AI, giữ bước xác nhận cuối cùng ở người dùng và có đường sửa/bỏ qua/quay lại khi kết quả chưa đúng.
 
 ---
 
-## 7. Kiểm thử & Tổng hợp (Chặng 6 — Điền sau khi chạy test)
+## 6. Đóng góp của từng thành viên, Dữ liệu kiểm thử & AI Support Log
 
-### 7.1. Phiếu ghi nhận phản hồi từng phiên (Fact-First & 4 Tầng Tư Duy)
+### 6.1. Đóng góp của từng thành viên
+* **Hà Phan Đại Dương (`2A202604119`):** Tham gia xây dựng khung thiết kế 3 option A/B/C và bảng so sánh/quyết định; dựng nguyên mẫu HTML (`prototype.html`) tích hợp 3 chế độ A/B/C; lập phiếu ghi nhận mô phỏng `prototype-feedback-2A202604119.md`.
+* **Lê Quang Linh (`2A202603583`):** Tham gia rà soát thiết kế, đối chiếu luồng prototype; lập phiếu dữ liệu `prototype-feedback-2A202603583.md`, tổng hợp phản hồi vào `group-feedback-synthesis.md`, cập nhật `prototype-link.md`, `ai-support-log.md` và hoàn thiện phần cuối `README.md`.
 
-#### Phiên 1 — Người điều phối: [Họ tên / MaHV1] · Tester 1: [Mã/Tên ẩn danh]
-* **Thứ tự trải nghiệm:** [Ví dụ: A → B → C]
-* **Hành vi quan sát (First Action, Hesitation, Evidence Read/Ignored, Misunderstanding, Help Needed, Correction/Recovery, Selected Option & Trade-offs):** [Điền sau test]
-* **OBSERVED:** [Điền sau test]
-* **INTERPRETED:** [Điền sau test]
-* **DECIDED — NEXT CHANGE:** [Điền sau test]
-* **STILL UNPROVEN:** [Điền sau test]
+### 6.2. Dữ liệu kiểm thử & Bài học
+* **Tóm tắt các phiên kiểm thử:** Cả hai phiếu (`prototype-feedback-2A202604119.md` và `prototype-feedback-2A202603583.md`) đều có dữ liệu quan sát thực tế từ phỏng vấn người dùng bên ngoài. Trong đó, người dùng cần đối chiếu kỹ thông tin trùng tên (`Lan Nguyễn · •••• 4821` vs. `Lan Trần · •••• 9173`), phân biệt lịch sử `5.000.000đ` với `500.000đ` và sử dụng các cơ chế kiểm soát (`Sửa thông tin`, `Bỏ qua gợi ý`, `Hủy giao dịch`, `Đặt lại`) trước khi xác nhận.
+* **1 Next Change duy nhất của nhóm:** Làm rõ hơn các thông tin đối chiếu then chốt (người nhận, đuôi tài khoản, số tiền dạng số + chữ, nội dung) và nguồn dữ liệu tại bước Kiểm tra & xác nhận (Bước 3/3) để hỗ trợ người dùng phát hiện sai lệch trước khi xác nhận.
 
-#### Phiên 2 — Người điều phối: [Họ tên / MaHV2] · Tester 2: [Mã/Tên ẩn danh]
-* **Thứ tự trải nghiệm:** [Ví dụ: B → C → A]
-* **Hành vi quan sát (First Action, Hesitation, Evidence Read/Ignored, Misunderstanding, Help Needed, Correction/Recovery, Selected Option & Trade-offs):** [Điền sau test]
-* **OBSERVED:** [Điền sau test]
-* **INTERPRETED:** [Điền sau test]
-* **DECIDED — NEXT CHANGE:** [Điền sau test]
-* **STILL UNPROVEN:** [Điền sau test]
-
-### 7.2. Tổng hợp toàn đội & Chốt Next Change
-
-| Nội dung đối chiếu | Phiên 1 (Tester 1) | Phiên 2 (Tester 2) | Quy luật lặp lại / Điểm đối lập |
-| :--- | :--- | :--- | :--- |
-| **First Action** | ... | ... | ... |
-| **Major Breakdown** | ... | ... | ... |
-| **Control Taken** | ... | ... | ... |
-| **Selected Option** | Option [...] | Option [...] | ... |
-| **Key Trade-off** | ... | ... | ... |
-
-* **1 Next Change duy nhất của nhóm:** [Điền sau khi tổng hợp 2 phiên test]
-* **Căn cứ dữ kiện thực tế:** [Điền sau khi tổng hợp 2 phiên test]
-* **Still Unproven:** [Điền sau khi tổng hợp 2 phiên test, bao gồm giới hạn cỡ mẫu 2 phiên thử nghiệm với dữ liệu giả lập]
+### 6.3. AI Support Log
+Nhóm sử dụng AI minh bạch để hỗ trợ rà soát khung thiết kế, sinh mã giao diện/luồng prototype HTML và soạn thảo khung/nội dung tài liệu `.md`. Chi tiết xem tại [ai-support-log.md](./ai-support-log.md).
